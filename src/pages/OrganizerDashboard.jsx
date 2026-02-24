@@ -121,12 +121,26 @@ const OrganizerDashboard = () => {
                                             </div>
                                             <div className="flex-1 min-w-0 py-2">
                                                 <div className="flex items-center gap-3 mb-2">
-                                                    <span className="text-[9px] font-black uppercase tracking-[0.2em] text-accent bg-accent/5 px-3 py-1 rounded-full border border-accent/10">Operational</span>
+                                                    {event.status === 'approved' && (
+                                                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-emerald-500 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/10">✓ Approved</span>
+                                                    )}
+                                                    {event.status === 'pending' && (
+                                                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-yellow-500 bg-yellow-500/5 px-3 py-1 rounded-full border border-yellow-500/10 animate-pulse">⏳ Pending Approval</span>
+                                                    )}
+                                                    {event.status === 'rejected' && (
+                                                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-red-500 bg-red-500/5 px-3 py-1 rounded-full border border-red-500/10">✕ Rejected</span>
+                                                    )}
+                                                    {!event.status && (
+                                                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-accent bg-accent/5 px-3 py-1 rounded-full border border-accent/10">Operational</span>
+                                                    )}
                                                     <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white/20 italic">
                                                         {new Date(event.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                                                     </span>
                                                 </div>
                                                 <h3 className="text-2xl font-black text-white tracking-tighter uppercase italic truncate">{event.title}</h3>
+                                                {event.status === 'rejected' && event.rejectionReason && (
+                                                    <p className="text-red-400/60 text-xs italic mt-2 truncate">Reason: {event.rejectionReason}</p>
+                                                )}
                                                 <div className="flex items-center justify-between mt-6 border-t border-white/5 pt-6">
                                                     <div className="flex items-center gap-6">
                                                         <div className="flex items-center gap-2 text-white/40 text-[10px] font-bold uppercase tracking-widest italic">

@@ -65,6 +65,8 @@ const CreateEvent = () => {
     const [searchResults, setSearchResults] = useState([]);
     const [mapCenter, setMapCenter] = useState([51.505, -0.09]);
 
+    const [submitted, setSubmitted] = useState(false);
+
     const navigate = useNavigate();
 
     const validateTitle = (value) => {
@@ -233,7 +235,7 @@ const CreateEvent = () => {
                 }
             });
             setLoading(false);
-            navigate('/');
+            setSubmitted(true);
         } catch (err) {
             setLoading(false);
             setError(err.response?.data?.error || 'Failed to create event');
@@ -268,6 +270,43 @@ const CreateEvent = () => {
                 <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px]"></div>
                 <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accent/10 rounded-full blur-[120px]"></div>
             </div>
+
+            {/* Success / Pending Approval Screen */}
+            {submitted ? (
+                <div className="flex items-center justify-center w-full max-w-2xl relative z-10">
+                    <div className="bg-slate-900/60 backdrop-blur-3xl rounded-[3.5rem] border border-white/5 shadow-[0_40px_100px_rgba(0,0,0,0.5)] p-12 md:p-16 text-center space-y-8 w-full">
+                        <div className="w-24 h-24 mx-auto bg-yellow-500/10 rounded-full flex items-center justify-center border border-yellow-500/20">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-12 h-12 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div className="space-y-3">
+                            <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter uppercase italic leading-none">Event Submitted!</h2>
+                            <p className="text-white/30 font-bold italic text-sm uppercase tracking-widest leading-relaxed max-w-md mx-auto">
+                                Your event has been submitted and is awaiting admin approval. You'll be notified once it's approved.
+                            </p>
+                        </div>
+                        <div className="bg-yellow-500/5 border border-yellow-500/10 rounded-2xl p-6 space-y-2">
+                            <p className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.3em]">Status: Pending Review</p>
+                            <p className="text-white/20 text-xs italic">An administrator will review your event before it goes live on the platform.</p>
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                            <button
+                                onClick={() => navigate('/')}
+                                className="px-10 py-4 bg-white/5 text-white/60 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] border border-white/5 hover:bg-white/10 hover:scale-105 active:scale-95 transition-all"
+                            >
+                                Go Home
+                            </button>
+                            <button
+                                onClick={() => navigate('/dashboard')}
+                                className="px-10 py-4 bg-primary text-white rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all"
+                            >
+                                View Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            ) : (
 
             <div className="bg-slate-900/60 backdrop-blur-3xl w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 rounded-[3.5rem] border border-white/5 shadow-[0_40px_100px_rgba(0,0,0,0.5)] relative z-10 p-8 md:p-12">
                 <div className="space-y-10">
@@ -459,6 +498,7 @@ const CreateEvent = () => {
                     </div>
                 </div>
             </div>
+            )}
         </div>
     );
 };
